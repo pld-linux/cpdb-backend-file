@@ -1,21 +1,24 @@
 Summary:	File Common Print Dialog Backend
 Summary(pl.UTF-8):	Backend plikowy dla CPDB (wspólnych okien dialogowych drukowania)
 Name:		cpdb-backend-file
-Version:	1.0.1
-Release:	1
+Version:	2.0
+%define	subver	b5
+%define	rel	1
+Release:	0.%{subver}.%{rel}
 License:	MIT
 Group:		Libraries
 #Source0Download: https://github.com/OpenPrinting/cpdb-backend-file/releases
-Source0:	https://github.com/OpenPrinting/cpdb-backend-file/archive/v%{version}/%{name}-%{version}.tar.gz
-# Source0-md5:	c397d593e4415b9dd5b2f9866488ce0f
+Source0:	https://github.com/OpenPrinting/cpdb-backend-file/archive/%{version}%{subver}/%{name}-%{version}%{subver}.tar.gz
+# Source0-md5:	0845f01768075255787ea4976947f673
 URL:		https://github.com/OpenPrinting/cpdb-backend-file
 BuildRequires:	autoconf >= 2.69
 BuildRequires:	automake
-# pkgconfig(cpdb-libs-backend)
-BuildRequires:	cpdb-libs-devel >= 1.2.0
+BuildRequires:	cpdb-libs-devel >= 2.0-0.b5
+BuildRequires:	cpdb-libs-devel < 2.0-0.b6
 BuildRequires:	glib2-devel >= 2.0
 BuildRequires:	pkgconfig
-Requires:	cpdb-libs >= 1.2.0
+Requires:	cpdb-libs >= 2.0-0.b5
+Requires:	cpdb-libs < 2.0-0.b6
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 %description
@@ -29,7 +32,9 @@ Backends - wspólnych backendów okien dialogowych drukowania). Ten
 backend zarządza i dostarcza informacje o drukowaniu do pliku.
 
 %prep
-%setup -q
+%setup -q -n %{name}-%{version}%{subver}
+
+install -d build-aux
 
 %build
 %{__aclocal}
@@ -53,4 +58,3 @@ rm -rf $RPM_BUILD_ROOT
 %doc LICENSE.md README.md
 %attr(755,root,root) %{_libdir}/print-backends/file
 %{_datadir}/dbus-1/services/org.openprinting.Backend.FILE.service
-%{_datadir}/print-backends/org.openprinting.Backend.FILE
